@@ -1,0 +1,69 @@
+﻿@inject IHttpContextAccessor HttpContextAccessor
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Book Store</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-light">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" style="color: black"  href="/">Book Store</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav" id="menuList">
+                    <!-- Menu will be updated by JS -->
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-4">
+        @RenderBody()
+    </div>
+
+    <script>
+        $(document).ready(function () {
+            let userEmail = '@(HttpContextAccessor.HttpContext?.Session.GetString("UserEmail") ?? "")';
+
+            let menuHtml = "";
+            if (userEmail === 'admin@estore.com') {
+                // 📌 Admin menu
+                menuHtml = `
+                                    <li class="nav-item"><a class="nav-link" style="color: black" href="/Order/ViewStatistic">Statistics</a></li>
+                                    <li class="nav-item"><a class="nav-link" style="color: black" href="/Order/Index">Orders</a></li>
+                                    <li class="nav-item"><a class="nav-link" style="color: black" href="/User/Index">Users</a></li>
+                                    <li class="nav-item"><a class="nav-link" style="color: black" href="/Product/Index">Products</a></li>
+                            <li class="nav-item"><a class="nav-link text-danger" href="/User/Logout">Logout</a></li>
+                        `;
+            } else if (userEmail) {
+                // 📌 User menu
+                menuHtml = `
+                                    <li class="nav-item"><a class="nav-link" style="color: black" href="/Order/GetOrdersUser">My Orders</a></li>
+                                    <li class="nav-item"><a class="nav-link" style="color: black" href="/User/ViewDetails">Profile</a></li>
+                                    <li class="nav-item"><a class="nav-link text-danger" style="color: black" href="/User/Logout">Logout</a></li>
+                        `;
+            } else {
+                // 📌 Guest menu (Not logged in)
+                menuHtml = `
+                                    <li class="nav-item"><a class="nav-link" style="color: black" href="/User/Login">Login</a></li>
+                                    <li class="nav-item"><a class="nav-link" style="color: black" href="/User/Register">Register</a></li>
+                        `;
+            }
+
+            $("#menuList").html(menuHtml); // Update menu dynamically
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

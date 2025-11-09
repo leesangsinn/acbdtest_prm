@@ -1,0 +1,57 @@
+﻿@{
+    ViewData["Title"] = "Order Details";
+}
+
+<div class="container-fluid">
+    <h2>Order Details</h2>
+    <table class="table table-bordered mt-3">
+        <thead>
+            <tr>
+                <th>Product ID</th>
+                @*<th>Product Name</th>*@
+                <th>Unit Price</th>
+                <th>Quantity</th>
+                <th>Discount</th>
+            </tr>
+        </thead>
+        <tbody id="orderDetailTableBody"></tbody>
+    </table>
+    <a href="/Order" class="btn btn-secondary">Back to Orders</a>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script>
+    $(document).ready(function () {
+        var orderId = new URLSearchParams(window.location.search).get("id");
+        if (orderId) {
+            loadOrderDetails(orderId);
+        }
+    });
+
+    function loadOrderDetails(orderId) {
+        $.ajax({
+            url: `https://localhost:7146/api/OrderDetails/${orderId}`,
+            type: "GET",
+            success: function (orderDetails) {
+                var tableBody = $("#orderDetailTableBody");
+                tableBody.empty();
+                if (orderDetails.length === 0) {
+                    tableBody.append("<tr><td colspan='5' class='text-center'>No details found</td></tr>");
+                } else {
+                    $.each(orderDetails, function (index, detail) {
+                        var row = `<tr>
+                            <td>${detail.productId}</td>
+                            <td>${detail.unitPrice}</td>
+                            <td>${detail.quantity}</td>
+                            <td>${detail.discount || '0%'}</td>
+                        </tr>`;
+                        tableBody.append(row);
+                    });
+                }
+            },
+            error: function () {
+                alert("Failed to load order details");
+            }
+        });
+    }
+</script>

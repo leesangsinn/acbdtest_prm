@@ -1,0 +1,69 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\t\u00E0i li\u1EC7u\\PRN232\\Assigment02Solution_HE170092\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{CFA36702-A808-418B-B1AD-6B6237C22A97}|eStore\\eStore.csproj|d:\\t\u00E0i li\u1EC7u\\prn232\\assigment02solution_he170092\\estore\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{CFA36702-A808-418B-B1AD-6B6237C22A97}|eStore\\eStore.csproj|solutionrelative:estore\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1F2A60E6-6DFB-407D-B39A-E8683C44563B}|BusinessObject\\BusinessObject.csproj|d:\\t\u00E0i li\u1EC7u\\prn232\\assigment02solution_he170092\\businessobject\\models\\aspnetuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1F2A60E6-6DFB-407D-B39A-E8683C44563B}|BusinessObject\\BusinessObject.csproj|solutionrelative:businessobject\\models\\aspnetuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c64b9c2-e352-428e-a56d-0ace190b99a6}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\t\u00E0i li\u1EC7u\\PRN232\\Assigment02Solution_HE170092\\eStore\\appsettings.json",
+              "RelativeDocumentMoniker": "eStore\\appsettings.json",
+              "ToolTip": "D:\\t\u00E0i li\u1EC7u\\PRN232\\Assigment02Solution_HE170092\\eStore\\appsettings.json",
+              "RelativeToolTip": "eStore\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-07-26T08:54:28.134Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "AspNetUser.cs",
+              "DocumentMoniker": "D:\\t\u00E0i li\u1EC7u\\PRN232\\Assigment02Solution_HE170092\\BusinessObject\\Models\\AspNetUser.cs",
+              "RelativeDocumentMoniker": "BusinessObject\\Models\\AspNetUser.cs",
+              "ToolTip": "D:\\t\u00E0i li\u1EC7u\\PRN232\\Assigment02Solution_HE170092\\BusinessObject\\Models\\AspNetUser.cs",
+              "RelativeToolTip": "BusinessObject\\Models\\AspNetUser.cs",
+              "ViewState": "AgIAABsAAAAAAAAAAAAiwCgAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-26T08:52:57.401Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

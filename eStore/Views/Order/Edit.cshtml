@@ -1,0 +1,103 @@
+﻿@{
+    ViewData["Title"] = "Edit Order";
+}
+
+<div class="container-fluid">
+    <h2>Edit Order</h2>
+    <form id="editOrderForm">
+        <input type="hidden" id="orderId" />
+            <input type="hidden"  id="memberId" class="form-control" required />
+        <div class="form-group">
+            <label for="orderDate">Order Date:</label>
+            <input type="date" id="orderDate" class="form-control" />
+        </div>
+
+        <div class="form-group">
+            <label for="requiredDate">Required Date:</label>
+            <input type="date" id="requiredDate" class="form-control" />
+        </div>
+
+        <div class="form-group">
+            <label for="shippedDate">Shipped Date:</label>
+            <input type="date" id="shippedDate" class="form-control" />
+        </div>
+
+        <div class="form-group">
+            <label for="freight">Freight:</label>
+            <input type="number" id="freight" class="form-control" step="0.01" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Update</button>
+        <a href="/Order" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script>
+    $(document).ready(function () {
+        var urlParams = new URLSearchParams(window.location.search);
+        var orderId = urlParams.get('id');
+
+        if (!orderId) {
+            alert("Order ID is missing!");
+            window.location.href = "/Order";
+        }
+
+        loadOrder(orderId);
+
+        $("#editOrderForm").submit(function (event) {
+            event.preventDefault();
+            updateOrder(orderId);
+        });
+    });
+
+    function loadOrder(orderId) {
+        $.ajax({
+            url: `https://localhost:7146/api/Orders/id?id=${orderId}`,
+            type: "GET",
+            success: function (order) {
+                console.log("Order Data:", order); // Debug dữ liệu
+
+                $("#orderId").val(order.orderId);
+                $("#memberId").val(order.memberId);
+                $("#orderDate").val(formatDate(order.orderDate));
+                $("#requiredDate").val(formatDate(order.requiredDate));
+                $("#shippedDate").val(formatDate(order.shippedDate));
+                $("#freight").val(order.freight);
+            },
+            error: function () {
+                alert("Failed to load order data");
+                window.location.href = "/Order/Index";
+            }
+        });
+    }
+
+    function formatDate(dateString) {
+        if (!dateString) return "";
+        let date = new Date(dateString);
+        if (isNaN(date.getTime())) return "";
+        return date.toISOString().split("T")[0];
+    }
+
+    function updateOrder(orderId) {
+        var order = {
+            orderId: $("#orderId").val(),
+            memberId: $("#memberId").val(),
+            orderDate: $("#orderDate").val(),
+            requiredDate: $("#requiredDate").val(),
+            shippedDate: $("#shippedDate").val(),
+            freight: $("#freight").val()
+        };
+
+        $.ajax({
+            url: `https://localhost:7146/api/Orders/${orderId}`,
+            type: "PUT",
+            contentType: "application/json",
+            data: JSON.stringify(order),
+            success: function () {
+                alert("Order updated successfully!");
+                window.location.href = "/Order/Index";
+            },
+            error: function () { alert("Failed to update order"); }
+        });
+    }
+</script>

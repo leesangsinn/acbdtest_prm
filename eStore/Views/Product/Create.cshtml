@@ -1,0 +1,91 @@
+﻿@{
+    ViewData["Title"] = "Add New Product";
+}
+
+<div class="container-fluid">
+    <h2>Add New Product</h2>
+    <form id="addProductForm">
+        <div class="form-group">
+            <label for="productName">Product Name:</label>
+            <input type="text" id="productName" class="form-control" required />
+        </div>
+
+        <div class="form-group">
+            <label for="categoryId">Category:</label>
+            <select id="categoryId" class="form-control" required></select>
+        </div>
+
+        <div class="form-group">
+            <label for="weight">Weight:</label>
+            <input type="text" id="weight" class="form-control" />
+        </div>
+
+        <div class="form-group">
+            <label for="unitsInStock">Units In Stock:</label>
+            <input type="number" id="unitsInStock" class="form-control" required />
+        </div>
+
+        <div class="form-group">
+            <label for="unitPrice">Unit Price:</label>
+            <input type="number" id="unitPrice" class="form-control" required step="0.01" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a href="/Product" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script type="text/javascript">
+    $(document).ready(function () {
+        loadCategories(); // Gọi API để lấy danh sách categories
+
+        $("#addProductForm").submit(function (event) {
+            event.preventDefault();
+            addProduct(); // Gửi dữ liệu sản phẩm lên API
+        });
+    });
+
+    function loadCategories() {
+        $.ajax({
+            url: "https://localhost:7146/api/Categories",
+            type: "GET",
+            success: function (categories) {
+                var dropdown = $("#categoryId");
+                dropdown.empty();
+                dropdown.append('<option value="">-- Select Category --</option>'); // Thêm option mặc định
+
+                $.each(categories, function (index, category) {
+                    dropdown.append($('<option></option>').val(category.categoryId).text(category.categoryName));
+                });
+            },
+            error: function () {
+                console.log("⚠️ Failed to load categories");
+            }
+        });
+    }
+
+    function addProduct() {
+        var product = {
+            productName: $("#productName").val(),
+            categoryId: parseInt($("#categoryId").val()), // Chuyển categoryId thành số
+            weight: $("#weight").val(),
+            unitPrice: parseFloat($("#unitPrice").val()), // Chuyển unitPrice thành số thực
+            unitsInStock: parseInt($("#unitsInStock").val()) // Chuyển unitsInStock thành số nguyên
+        };
+
+        $.ajax({
+            url: "https://localhost:7146/api/Products",
+            type: "POST",
+            contentType: "application/json",
+            data: JSON.stringify(product),
+            success: function () {
+                alert("🎉 Product added successfully!");
+                window.location.href = "/Product/Index"; // Chuyển hướng về danh sách sản phẩm
+            },
+            error: function () {
+                alert("❌ Failed to add product");
+            }
+        });
+    }
+</script>

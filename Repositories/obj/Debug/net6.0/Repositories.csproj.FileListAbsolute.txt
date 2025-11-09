@@ -1,0 +1,36 @@
+D:\FPT\KY8\PRN232\ASS\3\Assigment02Solution_HE176200\Repositories\bin\Debug\net6.0\appsettings.json
+D:\FPT\KY8\PRN232\ASS\3\Assigment02Solution_HE176200\Repositories\bin\Debug\net6.0\Repositories.deps.json
+D:\FPT\KY8\PRN232\ASS\3\Assigment02Solution_HE176200\Repositories\bin\Debug\net6.0\Repositories.dll
+D:\FPT\KY8\PRN232\ASS\3\Assigment02Solution_HE176200\Repositories\bin\Debug\net6.0\Repositories.pdb
+D:\FPT\KY8\PRN232\ASS\3\Assigment02Solution_HE176200\Repositories\bin\Debug\net6.0\BusinessObject.dll
+D:\FPT\KY8\PRN232\ASS\3\Assigment02Solution_HE176200\Repositories\bin\Debug\net6.0\DataAccess.dll
+D:\FPT\KY8\PRN232\ASS\3\Assigment02Solution_HE176200\Repositories\bin\Debug\net6.0\BusinessObject.pdb
+D:\FPT\KY8\PRN232\ASS\3\Assigment02Solution_HE176200\Repositories\bin\Debug\net6.0\DataAccess.pdb
+D:\FPT\KY8\PRN232\ASS\3\Assigment02Solution_HE176200\Repositories\obj\Debug\net6.0\Repositories.csproj.AssemblyReference.cache
+D:\FPT\KY8\PRN232\ASS\3\Assigment02Solution_HE176200\Repositories\obj\Debug\net6.0\Repositories.GeneratedMSBuildEditorConfig.editorconfig
+D:\FPT\KY8\PRN232\ASS\3\Assigment02Solution_HE176200\Repositories\obj\Debug\net6.0\Repositories.AssemblyInfoInputs.cache
+D:\FPT\KY8\PRN232\ASS\3\Assigment02Solution_HE176200\Repositories\obj\Debug\net6.0\Repositories.AssemblyInfo.cs
+D:\FPT\KY8\PRN232\ASS\3\Assigment02Solution_HE176200\Repositories\obj\Debug\net6.0\Repositories.csproj.CoreCompileInputs.cache
+D:\FPT\KY8\PRN232\ASS\3\Assigment02Solution_HE176200\Repositories\obj\Debug\net6.0\Reposito.787EC4B2.Up2Date
+D:\FPT\KY8\PRN232\ASS\3\Assigment02Solution_HE176200\Repositories\obj\Debug\net6.0\Repositories.dll
+D:\FPT\KY8\PRN232\ASS\3\Assigment02Solution_HE176200\Repositories\obj\Debug\net6.0\refint\Repositories.dll
+D:\FPT\KY8\PRN232\ASS\3\Assigment02Solution_HE176200\Repositories\obj\Debug\net6.0\Repositories.pdb
+D:\FPT\KY8\PRN232\ASS\3\Assigment02Solution_HE176200\Repositories\obj\Debug\net6.0\ref\Repositories.dll
+D:\tài liệu\PRN232\Assigment02Solution_HE170092\Repositories\bin\Debug\net6.0\appsettings.json
+D:\tài liệu\PRN232\Assigment02Solution_HE170092\Repositories\bin\Debug\net6.0\Repositories.deps.json
+D:\tài liệu\PRN232\Assigment02Solution_HE170092\Repositories\bin\Debug\net6.0\Repositories.dll
+D:\tài liệu\PRN232\Assigment02Solution_HE170092\Repositories\bin\Debug\net6.0\Repositories.pdb
+D:\tài liệu\PRN232\Assigment02Solution_HE170092\Repositories\bin\Debug\net6.0\BusinessObject.dll
+D:\tài liệu\PRN232\Assigment02Solution_HE170092\Repositories\bin\Debug\net6.0\DataAccess.dll
+D:\tài liệu\PRN232\Assigment02Solution_HE170092\Repositories\bin\Debug\net6.0\BusinessObject.pdb
+D:\tài liệu\PRN232\Assigment02Solution_HE170092\Repositories\bin\Debug\net6.0\DataAccess.pdb
+D:\tài liệu\PRN232\Assigment02Solution_HE170092\Repositories\obj\Debug\net6.0\Repositories.csproj.AssemblyReference.cache
+D:\tài liệu\PRN232\Assigment02Solution_HE170092\Repositories\obj\Debug\net6.0\Repositories.GeneratedMSBuildEditorConfig.editorconfig
+D:\tài liệu\PRN232\Assigment02Solution_HE170092\Repositories\obj\Debug\net6.0\Repositories.AssemblyInfoInputs.cache
+D:\tài liệu\PRN232\Assigment02Solution_HE170092\Repositories\obj\Debug\net6.0\Repositories.AssemblyInfo.cs
+D:\tài liệu\PRN232\Assigment02Solution_HE170092\Repositories\obj\Debug\net6.0\Repositories.csproj.CoreCompileInputs.cache
+D:\tài liệu\PRN232\Assigment02Solution_HE170092\Repositories\obj\Debug\net6.0\Reposito.787EC4B2.Up2Date
+D:\tài liệu\PRN232\Assigment02Solution_HE170092\Repositories\obj\Debug\net6.0\Repositories.dll
+D:\tài liệu\PRN232\Assigment02Solution_HE170092\Repositories\obj\Debug\net6.0\refint\Repositories.dll
+D:\tài liệu\PRN232\Assigment02Solution_HE170092\Repositories\obj\Debug\net6.0\Repositories.pdb
+D:\tài liệu\PRN232\Assigment02Solution_HE170092\Repositories\obj\Debug\net6.0\ref\Repositories.dll

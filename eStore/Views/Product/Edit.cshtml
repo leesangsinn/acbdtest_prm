@@ -1,0 +1,127 @@
+﻿@{
+    ViewData["Title"] = "Edit Product";
+}
+
+<div class="container-fluid">
+    <h2>Edit Product</h2>
+    <form id="editProductForm">
+        <input type="hidden" id="productId" /> <!-- Lưu ProductId ẩn -->
+
+        <div class="form-group">
+            <label for="productName">Product Name:</label>
+            <input type="text" id="productName" class="form-control" required />
+        </div>
+
+        <div class="form-group">
+            <label for="categoryId">Category:</label>
+            <select id="categoryId" class="form-control" required></select>
+        </div>
+
+        <div class="form-group">
+            <label for="weight">Weight:</label>
+            <input type="text" id="weight" class="form-control" />
+        </div>
+
+        <div class="form-group">
+            <label for="unitsInStock">Units In Stock:</label>
+            <input type="number" id="unitsInStock" class="form-control" required />
+        </div>
+
+        <div class="form-group">
+            <label for="unitPrice">Unit Price:</label>
+            <input type="number" id="unitPrice" class="form-control" required step="0.01" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Update</button>
+        <a href="/Product" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script type="text/javascript">
+    $(document).ready(function () {
+        var urlParams = new URLSearchParams(window.location.search);
+        var productId = urlParams.get('id'); // Lấy ID từ URL
+
+        if (!productId) {
+            alert("⚠️ Product ID is missing!");
+            window.location.href = "/Product";
+        }
+
+        loadCategories();
+        loadProduct(productId);
+
+        $("#editProductForm").submit(function (event) {
+            event.preventDefault();
+            updateProduct(productId);
+        });
+    });
+
+    function loadCategories(selectedCategoryId) {
+        $.ajax({
+            url: "https://localhost:7146/api/Categories",
+            type: "GET",
+            success: function (categories) {
+                var dropdown = $("#categoryId");
+                dropdown.empty();
+                dropdown.append('<option value="">-- Select Category --</option>');
+
+                $.each(categories, function (index, category) {
+                    var option = $('<option></option>').val(category.categoryId).text(category.categoryName);
+                    if (category.categoryId == selectedCategoryId) {
+                        option.attr("selected", "selected");
+                    }
+                    dropdown.append(option);
+                });
+            },
+            error: function () {
+                console.log("⚠️ Failed to load categories");
+            }
+        });
+    }
+
+    function loadProduct(productId) {
+        $.ajax({
+            url: "https://localhost:7146/api/Products/" + productId,
+            type: "GET",
+            success: function (product) {
+                $("#productId").val(product.productId);
+                $("#productName").val(product.productName);
+                $("#weight").val(product.weight);
+                $("#unitsInStock").val(product.unitsInStock);
+                $("#unitPrice").val(product.unitPrice);
+
+                loadCategories(product.categoryId); // Load category sau khi có dữ liệu sản phẩm
+            },
+            error: function () {
+                alert("❌ Failed to load product data");
+                window.location.href = "/Product";
+            }
+        });
+    }
+
+    function updateProduct(productId) {
+        var product = {
+            productId: parseInt($("#productId").val()),
+            productName: $("#productName").val(),
+            categoryId: parseInt($("#categoryId").val()),
+            weight: $("#weight").val(),
+            unitPrice: parseFloat($("#unitPrice").val()),
+            unitsInStock: parseInt($("#unitsInStock").val())
+        };
+
+        $.ajax({
+            url: "https://localhost:7146/api/Products/" + productId,
+            type: "PUT",
+            contentType: "application/json",
+            data: JSON.stringify(product),
+            success: function () {
+                alert("🎉 Product updated successfully!");
+                window.location.href = "/Product/Index";
+            },
+            error: function () {
+                alert("❌ Failed to update product");
+            }
+        });
+    }
+</script>

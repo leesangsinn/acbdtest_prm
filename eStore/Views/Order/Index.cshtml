@@ -1,0 +1,70 @@
+﻿@{
+    ViewData["Title"] = "Order List";
+}
+
+<div class="container-fluid">
+    <h2>Orders</h2>
+    <table class="table table-bordered mt-3">
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Member ID</th>
+                <th>Order Date</th>
+                <th>Required Date</th>
+                <th>Shipped Date</th>
+                <th>Freight</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="orderTableBody"></tbody>
+    </table>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script>
+    $(document).ready(function () {
+        loadOrders();
+    });
+
+    function loadOrders() {
+        $.ajax({
+            url: "https://localhost:7146/api/Orders",
+            type: "GET",
+            success: function (orders) {
+                var tableBody = $("#orderTableBody");
+                tableBody.empty();
+                $.each(orders, function (index, order) {
+                    var row = `<tr>
+                        <td>${order.orderId}</td>
+                        <td>${order.memberId}</td>
+                        <td>${order.orderDate || '-'}</td>
+                        <td>${order.requiredDate || '-'}</td>
+                        <td>${order.shippedDate || '-'}</td>
+                        <td>${order.freight || '-'}</td>
+                        <td>
+                            <a href="/Order/Edit?id=${order.orderId}" class="btn btn-primary btn-sm">Edit</a>
+                            <a href="/Order/Details?id=${order.orderId}" class="btn btn-primary btn-sm">View Detail</a>
+                            <button onclick="deleteOrder(${order.orderId})" class="btn btn-danger btn-sm">Delete</button>
+                        </td>
+                    </tr>`;
+                    tableBody.append(row);
+                });
+            },
+            error: function () { console.log("Failed to load orders"); }
+        });
+    }
+
+    function deleteOrder(orderId) {
+        if (!confirm("Are you sure you want to delete this order?")) return;
+
+        $.ajax({
+            url: `https://localhost:7146/api/Orders/${orderId}`,
+            type: "DELETE",
+            success: function () {
+                alert("Order deleted successfully!");
+                loadOrders();
+            },
+            error: function () { alert("Failed to delete order"); }
+        });
+    }
+</script>

@@ -1,0 +1,126 @@
+﻿@{
+    ViewData["Title"] = "User Profile";
+}
+
+@inject IHttpContextAccessor HttpContextAccessor
+@{
+    var userId = HttpContextAccessor.HttpContext?.Session.GetInt32("UserId")?.ToString();
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+    <div class="container mt-4">
+        <h2 class="mb-4">User Profile</h2>
+
+        <form id="profileForm">
+            <table class="table table-bordered">
+                <input type="hidden" id="passwordHash" name="PasswordHash">
+                <tr>
+                    <th>User ID</th>
+                    <td><input type="text" id="userId" class="form-control" readonly></td>
+                </tr>
+                <tr>
+                    <th>Username</th>
+                    <td><input type="text" id="userName" class="form-control" readonly></td>
+                </tr>
+                <tr>
+                    <th>Full Name</th>
+                    <td>
+                        <input type="text" id="firstName" class="form-control" placeholder="First Name">
+                        <input type="text" id="lastName" class="form-control mt-2" placeholder="Last Name">
+                    </td>
+                </tr>
+                <tr>
+                    <th>Email</th>
+                    <td><input type="email" id="email" class="form-control" placeholder="Email"></td>
+                </tr>
+                <tr>
+                    <th>Phone</th>
+                    <td><input type="text" id="phone" class="form-control" placeholder="Phone"></td>
+                </tr>
+                <tr>
+                    <th>Action</th>
+                    <td>
+                        <button type="button" id="saveBtn" class="btn btn-success btn-sm">💾 Save</button>
+                    </td>
+                </tr>
+            </table>
+        </form>
+    </div>
+
+    <script>
+        const apiUrl = "https://localhost:7146/api/Users";
+        let currentUserId = "@userId";
+
+        // 📌 Kiểm tra nếu user chưa đăng nhập
+        if (!currentUserId) {
+            alert("Bạn chưa đăng nhập! Vui lòng đăng nhập.");
+            window.location.href = "/Login/Login";
+        }
+
+        // 📌 Load Profile
+        function loadProfile(userId) {
+            $.ajax({
+                url: `${apiUrl}/${userId}`,
+                type: "GET",
+                success: function (user) {
+                    $("#userId").val(user.id);
+                    $("#passwordHash").val(user.passwordHash);
+                    $("#userName").val(user.userName);
+                    $("#firstName").val(user.firstName);
+                    $("#lastName").val(user.lastName);
+                    $("#email").val(user.email ?? "");
+                    $("#phone").val(user.phoneNumber ?? "");
+                },
+                error: function () {
+                    alert("Failed to load user profile.");
+                }
+            });
+        }
+
+        // 📌 Cập nhật thông tin user
+        function updateProfile() {
+            const updatedUser = {
+                id: currentUserId,
+                userName: $("#userName").val(),
+                passwordHash: $("#passwordHash").val(),
+                firstName: $("#firstName").val(),
+                lastName: $("#lastName").val(),
+                email: $("#email").val(),
+                phoneNumber: $("#phone").val()
+            };
+
+            $.ajax({
+                url: `${apiUrl}/${currentUserId}`,
+                type: "PUT",
+                contentType: "application/json",
+                data: JSON.stringify(updatedUser),
+                success: function () {
+                    alert("Profile updated successfully!");
+                },
+                error: function () {
+                    alert("Failed to update profile.");
+                }
+            });
+        }
+
+        // 📌 Khi trang load, tự động lấy profile user
+        $(document).ready(function () {
+            loadProfile(currentUserId);
+
+            // 📌 Xử lý sự kiện nhấn nút Save
+            $("#saveBtn").click(function () {
+                updateProfile();
+            });
+        });
+    </script>
+</body>
+</html>
